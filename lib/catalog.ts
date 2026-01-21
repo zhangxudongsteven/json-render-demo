@@ -13,9 +13,11 @@ export const catalog = createCatalog({
     Button: {
       props: z.object({
         label: z.string(),
-        action: z.object({
-          name: z.string(),
-        }).optional(),
+        action: z
+          .object({
+            name: z.string(),
+          })
+          .optional(),
       }),
     },
     Metric: {

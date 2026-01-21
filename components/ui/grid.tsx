@@ -2,8 +2,13 @@
 
 import { type ComponentRenderProps } from "@json-render/react";
 
+interface GridProps {
+  cols?: number;
+}
+
 export function Grid({ element, children }: ComponentRenderProps) {
-  const cols = element.props.cols || 2;
+  const props = element.props as unknown as GridProps;
+  const cols = props.cols || 2;
 
   return (
     <div

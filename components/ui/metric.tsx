@@ -3,13 +3,20 @@
 import { type ComponentRenderProps } from "@json-render/react";
 import { useDataValue } from "@json-render/react";
 
+interface MetricProps {
+  label: string;
+  valuePath: string;
+  format: "currency" | "percent" | "number";
+}
+
 export function Metric({ element }: ComponentRenderProps) {
-  const value = useDataValue(element.props.valuePath);
+  const props = element.props as unknown as MetricProps;
+  const value = useDataValue(props.valuePath);
 
   const formatValue = (val: unknown) => {
     if (val === undefined || val === null) return "—";
 
-    switch (element.props.format) {
+    switch (props.format) {
       case "currency":
         return new Intl.NumberFormat("zh-CN", {
           style: "currency",
@@ -30,7 +37,7 @@ export function Metric({ element }: ComponentRenderProps) {
   return (
     <div className="text-center">
       <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">
-        {element.props.label}
+        {props.label}
       </p>
       <p className="text-3xl font-bold text-gray-900 dark:text-white">
         {formatValue(value)}

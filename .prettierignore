@@ -1,0 +1,8 @@
+# Ignore artifacts:
+.next/
+node_modules/
+dist/
+coverage/
+
+# User requested ignore:
+components/ui/

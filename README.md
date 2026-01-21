@@ -95,17 +95,24 @@ export function Card({ element, children }: ComponentRenderProps) {
 ### 使用示例
 
 ```tsx
-import { DataProvider, ActionProvider, Renderer, useUIStream } from '@json-render/react';
+import {
+  DataProvider,
+  ActionProvider,
+  Renderer,
+  useUIStream,
+} from "@json-render/react";
 
 function Dashboard() {
-  const { tree, send } = useUIStream({ api: '/api/generate' });
+  const { tree, send } = useUIStream({ api: "/api/generate" });
 
   return (
     <DataProvider initialData={{ revenue: 125000 }}>
-      <ActionProvider handlers={{
-        show_alert: (params) => alert(params.message),
-      }}>
-        <input onKeyDown={(e) => e.key === 'Enter' && send(e.target.value)} />
+      <ActionProvider
+        handlers={{
+          show_alert: (params) => alert(params.message),
+        }}
+      >
+        <input onKeyDown={(e) => e.key === "Enter" && send(e.target.value)} />
         <Renderer tree={tree} registry={componentRegistry} />
       </ActionProvider>
     </DataProvider>

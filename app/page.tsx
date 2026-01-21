@@ -4,6 +4,7 @@ import { useState } from "react";
 import {
   DataProvider,
   ActionProvider,
+  VisibilityProvider,
   Renderer,
   useUIStream,
 } from "@json-render/react";
@@ -137,7 +138,9 @@ export default function HomePage() {
   return (
     <DataProvider initialData={INITIAL_DATA}>
       <ActionProvider handlers={ACTION_HANDLERS}>
-        <DashboardContent />
+        <VisibilityProvider>
+          <DashboardContent />
+        </VisibilityProvider>
       </ActionProvider>
     </DataProvider>
   );

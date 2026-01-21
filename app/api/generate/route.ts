@@ -4,7 +4,7 @@ import { NextRequest, NextResponse } from "next/server";
 // 实际使用时可以接入 AI SDK（如 OpenAI）
 
 const MOCK_TREES: Record<string, any> = {
-  "收入": {
+  收入: {
     root: "card1",
     elements: {
       card1: {
@@ -62,7 +62,7 @@ const MOCK_TREES: Record<string, any> = {
       },
     },
   },
-  "卡片": {
+  卡片: {
     root: "card1",
     elements: {
       card1: {
@@ -106,6 +106,35 @@ const MOCK_TREES: Record<string, any> = {
       },
     },
   },
+  网格: {
+    root: "grid1",
+    elements: {
+      grid1: {
+        key: "grid1",
+        type: "Grid",
+        props: { cols: 2 },
+        children: ["metric1", "metric2"],
+      },
+      metric1: {
+        key: "metric1",
+        type: "Metric",
+        props: {
+          label: "增长率",
+          valuePath: "/growth",
+          format: "percent",
+        },
+      },
+      metric2: {
+        key: "metric2",
+        type: "Metric",
+        props: {
+          label: "订单数",
+          valuePath: "/orders",
+          format: "number",
+        },
+      },
+    },
+  },
 };
 
 export async function POST(req: NextRequest) {
@@ -115,7 +144,9 @@ export async function POST(req: NextRequest) {
     // 根据提示词选择合适的预设模板
     let selectedTree = MOCK_TREES["收入"];
 
-    if (prompt.includes("客户") || prompt.includes("订单")) {
+    if (prompt.includes("网格") && prompt.includes("增长") && prompt.includes("订单")) {
+      selectedTree = MOCK_TREES["网格"];
+    } else if (prompt.includes("客户") || prompt.includes("订单")) {
       selectedTree = MOCK_TREES["卡片"];
     }
 
@@ -144,10 +175,7 @@ export async function POST(req: NextRequest) {
     });
   } catch (error) {
     console.error("API Error:", error);
-    return NextResponse.json(
-      { error: "生成失败" },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: "生成失败" }, { status: 500 });
   }
 }
 
